@@ -186,14 +186,322 @@
   --foreground: var(--color-text-primary);
 }
 
+/**
+ * Typography Token System - CSS Custom Properties
+ * 피그마 파운데이션에서 추출한 타이포그래피 토큰을 CSS 변수로 정의
+ * Korean/English 폰트 분리, Mobile/Desktop 반응형 지원
+ */
+
+:root {
+  /* Font Family */
+  --font-family-korean: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-english: 'SUIT Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-system: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* Font Weight */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Web Headline */
+  --typo-web-headline01-font-family: var(--font-family-korean);
+  --typo-web-headline01-font-weight: var(--font-weight-semibold);
+  --typo-web-headline01-font-size: 48px;
+  --typo-web-headline01-line-height: 60px;
+
+  --typo-web-headline02-font-family: var(--font-family-korean);
+  --typo-web-headline02-font-weight: var(--font-weight-semibold);
+  --typo-web-headline02-font-size: 36px;
+  --typo-web-headline02-line-height: 48px;
+
+  --typo-web-headline03-font-family: var(--font-family-korean);
+  --typo-web-headline03-font-weight: var(--font-weight-semibold);
+  --typo-web-headline03-font-size: 28px;
+  --typo-web-headline03-line-height: 36px;
+
+  /* Headline */
+  --typo-headline01-font-family: var(--font-family-korean);
+  --typo-headline01-font-weight: var(--font-weight-bold);
+  --typo-headline01-font-size: 24px;
+  --typo-headline01-line-height: 32px;
+
+  --typo-headline02-font-family: var(--font-family-korean);
+  --typo-headline02-font-weight: var(--font-weight-extrabold);
+  --typo-headline02-font-size: 22px;
+  --typo-headline02-line-height: 30px;
+
+  --typo-headline03-font-family: var(--font-family-korean);
+  --typo-headline03-font-weight: var(--font-weight-bold);
+  --typo-headline03-font-size: 20px;
+  --typo-headline03-line-height: 28px;
+
+  /* Title */
+  --typo-title01-font-family: var(--font-family-korean);
+  --typo-title01-font-weight: var(--font-weight-bold);
+  --typo-title01-font-size: 18px;
+  --typo-title01-line-height: 24px;
+
+  --typo-title02-font-family: var(--font-family-korean);
+  --typo-title02-font-weight: var(--font-weight-bold);
+  --typo-title02-font-size: 16px;
+  --typo-title02-line-height: 22px;
+
+  --typo-title03-font-family: var(--font-family-korean);
+  --typo-title03-font-weight: var(--font-weight-bold);
+  --typo-title03-font-size: 14px;
+  --typo-title03-line-height: 20px;
+
+  --typo-subtitle01-font-family: var(--font-family-korean);
+  --typo-subtitle01-font-weight: var(--font-weight-semibold);
+  --typo-subtitle01-font-size: 14px;
+  --typo-subtitle01-line-height: 22px;
+
+  --typo-subtitle02-font-family: var(--font-family-korean);
+  --typo-subtitle02-font-weight: var(--font-weight-semibold);
+  --typo-subtitle02-font-size: 12px;
+  --typo-subtitle02-line-height: 18px;
+
+  /* Body */
+  --typo-body01-m-font-family: var(--font-family-korean);
+  --typo-body01-m-font-weight: var(--font-weight-medium);
+  --typo-body01-m-font-size: 16px;
+  --typo-body01-m-line-height: 24px;
+
+  --typo-body02-m-font-family: var(--font-family-korean);
+  --typo-body02-m-font-weight: var(--font-weight-medium);
+  --typo-body02-m-font-size: 14px;
+  --typo-body02-m-line-height: 22px;
+
+  --typo-body03-font-family: var(--font-family-korean);
+  --typo-body03-font-weight: var(--font-weight-medium);
+  --typo-body03-font-size: 12px;
+  --typo-body03-line-height: 18px;
+
+  --typo-body01-font-family: var(--font-family-korean);
+  --typo-body01-font-weight: var(--font-weight-regular);
+  --typo-body01-font-size: 16px;
+  --typo-body01-line-height: 22px;
+
+  --typo-body02-s-font-family: var(--font-family-korean);
+  --typo-body02-s-font-weight: var(--font-weight-regular);
+  --typo-body02-s-font-size: 14px;
+  --typo-body02-s-line-height: 20px;
+
+  --typo-body03-regular-font-family: var(--font-family-korean);
+  --typo-body03-regular-font-weight: var(--font-weight-regular);
+  --typo-body03-regular-font-size: 12px;
+  --typo-body03-regular-line-height: 16px;
+
+  /* Caption */
+  --typo-caption01-font-family: var(--font-family-korean);
+  --typo-caption01-font-weight: var(--font-weight-semibold);
+  --typo-caption01-font-size: 12px;
+  --typo-caption01-line-height: 14px;
+
+  --typo-caption02-m-font-family: var(--font-family-korean);
+  --typo-caption02-m-font-weight: var(--font-weight-semibold);
+  --typo-caption02-m-font-size: 10px;
+  --typo-caption02-m-line-height: 12px;
+
+  --typo-caption02-s-font-family: var(--font-family-korean);
+  --typo-caption02-s-font-weight: var(--font-weight-medium);
+  --typo-caption02-s-font-size: 10px;
+  --typo-caption02-s-line-height: 12px;
+
+  --typo-caption03-font-family: var(--font-family-korean);
+  --typo-caption03-font-weight: var(--font-weight-semibold);
+  --typo-caption03-font-size: 8px;
+  --typo-caption03-line-height: 12px;
+}
+
+/* Mobile Responsive Typography (모바일에서는 웹 헤드라인과 헤드라인을 축소) */
+@media (max-width: 767px) {
+  :root {
+    /* Web Headline - Mobile */
+    --typo-web-headline01-font-size: 32px;
+    --typo-web-headline01-line-height: 40px;
+
+    --typo-web-headline02-font-size: 28px;
+    --typo-web-headline02-line-height: 36px;
+
+    --typo-web-headline03-font-size: 24px;
+    --typo-web-headline03-line-height: 32px;
+
+    /* Headline - Mobile */
+    --typo-headline01-font-size: 20px;
+    --typo-headline01-line-height: 28px;
+
+    --typo-headline02-font-size: 18px;
+    --typo-headline02-line-height: 24px;
+
+    --typo-headline03-font-size: 16px;
+    --typo-headline03-line-height: 22px;
+  }
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-korean);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Typography Utility Classes */
+  /* Web Headline */
+  .typo-web-headline01 {
+    font-family: var(--typo-web-headline01-font-family);
+    font-weight: var(--typo-web-headline01-font-weight);
+    font-size: var(--typo-web-headline01-font-size);
+    line-height: var(--typo-web-headline01-line-height);
+  }
+
+  .typo-web-headline02 {
+    font-family: var(--typo-web-headline02-font-family);
+    font-weight: var(--typo-web-headline02-font-weight);
+    font-size: var(--typo-web-headline02-font-size);
+    line-height: var(--typo-web-headline02-line-height);
+  }
+
+  .typo-web-headline03 {
+    font-family: var(--typo-web-headline03-font-family);
+    font-weight: var(--typo-web-headline03-font-weight);
+    font-size: var(--typo-web-headline03-font-size);
+    line-height: var(--typo-web-headline03-line-height);
+  }
+
+  /* Headline */
+  .typo-headline01 {
+    font-family: var(--typo-headline01-font-family);
+    font-weight: var(--typo-headline01-font-weight);
+    font-size: var(--typo-headline01-font-size);
+    line-height: var(--typo-headline01-line-height);
+  }
+
+  .typo-headline02 {
+    font-family: var(--typo-headline02-font-family);
+    font-weight: var(--typo-headline02-font-weight);
+    font-size: var(--typo-headline02-font-size);
+    line-height: var(--typo-headline02-line-height);
+  }
+
+  .typo-headline03 {
+    font-family: var(--typo-headline03-font-family);
+    font-weight: var(--typo-headline03-font-weight);
+    font-size: var(--typo-headline03-font-size);
+    line-height: var(--typo-headline03-line-height);
+  }
+
+  /* Title */
+  .typo-title01 {
+    font-family: var(--typo-title01-font-family);
+    font-weight: var(--typo-title01-font-weight);
+    font-size: var(--typo-title01-font-size);
+    line-height: var(--typo-title01-line-height);
+  }
+
+  .typo-title02 {
+    font-family: var(--typo-title02-font-family);
+    font-weight: var(--typo-title02-font-weight);
+    font-size: var(--typo-title02-font-size);
+    line-height: var(--typo-title02-line-height);
+  }
+
+  .typo-title03 {
+    font-family: var(--typo-title03-font-family);
+    font-weight: var(--typo-title03-font-weight);
+    font-size: var(--typo-title03-font-size);
+    line-height: var(--typo-title03-line-height);
+  }
+
+  .typo-subtitle01 {
+    font-family: var(--typo-subtitle01-font-family);
+    font-weight: var(--typo-subtitle01-font-weight);
+    font-size: var(--typo-subtitle01-font-size);
+    line-height: var(--typo-subtitle01-line-height);
+  }
+
+  .typo-subtitle02 {
+    font-family: var(--typo-subtitle02-font-family);
+    font-weight: var(--typo-subtitle02-font-weight);
+    font-size: var(--typo-subtitle02-font-size);
+    line-height: var(--typo-subtitle02-line-height);
+  }
+
+  /* Body */
+  .typo-body01-m {
+    font-family: var(--typo-body01-m-font-family);
+    font-weight: var(--typo-body01-m-font-weight);
+    font-size: var(--typo-body01-m-font-size);
+    line-height: var(--typo-body01-m-line-height);
+  }
+
+  .typo-body02-m {
+    font-family: var(--typo-body02-m-font-family);
+    font-weight: var(--typo-body02-m-font-weight);
+    font-size: var(--typo-body02-m-font-size);
+    line-height: var(--typo-body02-m-line-height);
+  }
+
+  .typo-body03 {
+    font-family: var(--typo-body03-font-family);
+    font-weight: var(--typo-body03-font-weight);
+    font-size: var(--typo-body03-font-size);
+    line-height: var(--typo-body03-line-height);
+  }
+
+  .typo-body01 {
+    font-family: var(--typo-body01-font-family);
+    font-weight: var(--typo-body01-font-weight);
+    font-size: var(--typo-body01-font-size);
+    line-height: var(--typo-body01-line-height);
+  }
+
+  .typo-body02-s {
+    font-family: var(--typo-body02-s-font-family);
+    font-weight: var(--typo-body02-s-font-weight);
+    font-size: var(--typo-body02-s-font-size);
+    line-height: var(--typo-body02-s-line-height);
+  }
+
+  .typo-body03-regular {
+    font-family: var(--typo-body03-regular-font-family);
+    font-weight: var(--typo-body03-regular-font-weight);
+    font-size: var(--typo-body03-regular-font-size);
+    line-height: var(--typo-body03-regular-line-height);
+  }
+
+  /* Caption */
+  .typo-caption01 {
+    font-family: var(--typo-caption01-font-family);
+    font-weight: var(--typo-caption01-font-weight);
+    font-size: var(--typo-caption01-font-size);
+    line-height: var(--typo-caption01-line-height);
+  }
+
+  .typo-caption02-m {
+    font-family: var(--typo-caption02-m-font-family);
+    font-weight: var(--typo-caption02-m-font-weight);
+    font-size: var(--typo-caption02-m-font-size);
+    line-height: var(--typo-caption02-m-line-height);
+  }
+
+  .typo-caption02-s {
+    font-family: var(--typo-caption02-s-font-family);
+    font-weight: var(--typo-caption02-s-font-weight);
+    font-size: var(--typo-caption02-s-font-size);
+    line-height: var(--typo-caption02-s-line-height);
+  }
+
+  .typo-caption03 {
+    font-family: var(--typo-caption03-font-family);
+    font-weight: var(--typo-caption03-font-weight);
+    font-size: var(--typo-caption03-font-size);
+    line-height: var(--typo-caption03-line-height);
   }
 }
