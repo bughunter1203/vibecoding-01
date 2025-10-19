@@ -19,6 +19,8 @@
 }
 
 .handle {
+  width: 24px;
+  height: 24px;
   background-color: var(--color-white);
   border-radius: 50%;
   transition: transform 0.3s ease;
