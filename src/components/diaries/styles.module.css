@@ -1,0 +1,59 @@
+/* Diaries Container */
+.diaries {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Gap1: 1168 * 32 */
+.gap1 {
+  display: flex;
+  width: 1168px;
+  height: 32px;
+}
+
+/* Search: 1168 * 48 */
+.search {
+  display: flex;
+  width: 1168px;
+  height: 48px;
+  background-color: lightblue;
+}
+
+/* Main: 1168 * 936 */
+.main {
+  display: flex;
+  width: 1168px;
+  height: 936px;
+  background-color: lightgreen;
+}
+
+/* Gap2: 1168 * 42 */
+.gap2 {
+  display: flex;
+  width: 1168px;
+  height: 42px;
+}
+
+/* Gap3: 1168 * 40 */
+.gap3 {
+  display: flex;
+  width: 1168px;
+  height: 40px;
+}
+
+/* Pagination: 1168 * 32 */
+.pagination {
+  display: flex;
+  width: 1168px;
+  height: 32px;
+  background-color: lightcoral;
+}
+
+/* Gap4: 1168 * 30 */
+.gap4 {
+  display: flex;
+  width: 1168px;
+  height: 30px;
+}
