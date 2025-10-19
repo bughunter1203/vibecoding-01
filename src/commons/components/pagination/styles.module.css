@@ -1,0 +1,189 @@
+/* Base Pagination Styles */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrow,
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: 'Pretendard Variable', sans-serif;
+  transition: opacity 0.2s ease;
+}
+
+.arrow:hover:not(:disabled),
+.page:hover:not(.active) {
+  opacity: 0.7;
+}
+
+.arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+/* Size Variants */
+.size-small .arrow {
+  width: 20px;
+  height: 20px;
+}
+
+.size-small .page {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+  border-radius: 6px;
+}
+
+.size-medium .arrow {
+  width: 24px;
+  height: 24px;
+}
+
+.size-medium .page {
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  border-radius: 8px;
+}
+
+.size-large .arrow {
+  width: 28px;
+  height: 28px;
+}
+
+.size-large .page {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.18px;
+  border-radius: 10px;
+}
+
+/* Variant + Theme Combinations */
+
+/* Primary Variants */
+.variant-primary.theme-light .arrow {
+  color: var(--gray-70);
+  background-color: transparent;
+}
+
+.variant-primary.theme-light .page {
+  background-color: var(--color-white);
+  color: var(--gray-70);
+  font-weight: 400;
+}
+
+.variant-primary.theme-light .page.active {
+  background-color: var(--gray-10);
+  color: var(--gray-90);
+  font-weight: 500;
+}
+
+.variant-primary.theme-dark .arrow {
+  color: var(--gray-30);
+  background-color: transparent;
+}
+
+.variant-primary.theme-dark .page {
+  background-color: var(--gray-90);
+  color: var(--gray-30);
+  font-weight: 400;
+}
+
+.variant-primary.theme-dark .page.active {
+  background-color: var(--gray-80);
+  color: var(--gray-10);
+  font-weight: 500;
+}
+
+/* Secondary Variants */
+.variant-secondary.theme-light .arrow {
+  color: var(--blue-60);
+  background-color: transparent;
+}
+
+.variant-secondary.theme-light .page {
+  background-color: var(--gray-05);
+  color: var(--gray-70);
+  font-weight: 400;
+}
+
+.variant-secondary.theme-light .page.active {
+  background-color: var(--blue-60);
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.variant-secondary.theme-dark .arrow {
+  color: var(--blue-40);
+  background-color: transparent;
+}
+
+.variant-secondary.theme-dark .page {
+  background-color: var(--gray-80);
+  color: var(--gray-30);
+  font-weight: 400;
+}
+
+.variant-secondary.theme-dark .page.active {
+  background-color: var(--blue-70);
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+/* Tertiary Variants */
+.variant-tertiary.theme-light .arrow {
+  color: var(--gray-70);
+  background-color: var(--gray-05);
+  border-radius: 6px;
+}
+
+.variant-tertiary.theme-light .page {
+  background-color: transparent;
+  color: var(--gray-70);
+  font-weight: 400;
+  border: 1px solid var(--gray-30);
+}
+
+.variant-tertiary.theme-light .page.active {
+  background-color: transparent;
+  color: var(--blue-60);
+  font-weight: 500;
+  border: 1px solid var(--blue-60);
+}
+
+.variant-tertiary.theme-dark .arrow {
+  color: var(--gray-30);
+  background-color: var(--gray-80);
+  border-radius: 6px;
+}
+
+.variant-tertiary.theme-dark .page {
+  background-color: transparent;
+  color: var(--gray-30);
+  font-weight: 400;
+  border: 1px solid var(--gray-60);
+}
+
+.variant-tertiary.theme-dark .page.active {
+  background-color: transparent;
+  color: var(--blue-40);
+  font-weight: 500;
+  border: 1px solid var(--blue-40);
+}
