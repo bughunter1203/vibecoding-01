@@ -52,13 +52,13 @@
 
 /* Primary Variants */
 .variant-primary.theme-light {
-  background-color: var(--blue-60);
-  color: var(--color-white);
+  background-color: var(--gray-black);
+  color: var(--gray-white);
 }
 
 .variant-primary.theme-dark {
-  background-color: var(--blue-70);
-  color: var(--color-white);
+  background-color: var(--gray-black);
+  color: var(--gray-white);
 }
 
 /* Secondary Variants */
