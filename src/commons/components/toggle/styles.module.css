@@ -1,0 +1,128 @@
+/* Base Toggle Styles */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  position: relative;
+}
+
+.slider::before {
+  content: '';
+  background-color: var(--color-white);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  transform: translateX(0);
+}
+
+.input:checked + .slider::before {
+  transform: translateX(calc(100% + 6px));
+}
+
+.input:disabled + .slider {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Size Variants */
+.size-small .slider {
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+}
+
+.size-small .slider::before {
+  width: 20px;
+  height: 20px;
+  margin-left: 4px;
+}
+
+.size-medium .slider {
+  width: 58px;
+  height: 32px;
+  border-radius: 16px;
+}
+
+.size-medium .slider::before {
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+}
+
+.size-large .slider {
+  width: 68px;
+  height: 36px;
+  border-radius: 18px;
+}
+
+.size-large .slider::before {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+}
+
+/* Variant + Theme Combinations */
+
+/* Primary Variants */
+.variant-primary.theme-light .slider {
+  background-color: var(--gray-30);
+}
+
+.variant-primary.theme-light .input:checked + .slider {
+  background-color: #3ad84a;
+}
+
+.variant-primary.theme-dark .slider {
+  background-color: var(--gray-70);
+}
+
+.variant-primary.theme-dark .input:checked + .slider {
+  background-color: #3ad84a;
+}
+
+/* Secondary Variants */
+.variant-secondary.theme-light .slider {
+  background-color: var(--gray-30);
+}
+
+.variant-secondary.theme-light .input:checked + .slider {
+  background-color: var(--blue-60);
+}
+
+.variant-secondary.theme-dark .slider {
+  background-color: var(--gray-70);
+}
+
+.variant-secondary.theme-dark .input:checked + .slider {
+  background-color: var(--blue-50);
+}
+
+/* Tertiary Variants */
+.variant-tertiary.theme-light .slider {
+  background-color: var(--gray-30);
+}
+
+.variant-tertiary.theme-light .input:checked + .slider {
+  background-color: var(--gray-60);
+}
+
+.variant-tertiary.theme-dark .slider {
+  background-color: var(--gray-70);
+}
+
+.variant-tertiary.theme-dark .input:checked + .slider {
+  background-color: var(--gray-50);
+}
