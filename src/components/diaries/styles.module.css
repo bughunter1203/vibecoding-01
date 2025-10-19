@@ -16,9 +16,35 @@
 /* Search: 1168 * 48 */
 .search {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   width: 1168px;
   height: 48px;
-  background-color: lightblue;
+}
+
+.searchLeft {
+  display: flex;
+  gap: 16px;
+}
+
+.selectbox {
+  width: 120px;
+}
+
+.searchbar {
+  width: 320px;
+}
+
+.writeButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 110px;
+}
+
+.addIcon {
+  width: 24px;
+  height: 24px;
 }
 
 /* Main: 1168 * 936 */
