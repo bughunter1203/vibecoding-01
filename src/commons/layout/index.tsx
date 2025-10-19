@@ -11,12 +11,15 @@ export default function Layout({ children }: LayoutProps) {
         <div className={styles.logo}>
           <span className={styles.logoText}>민지의 다이어리</span>
         </div>
-        <div className={styles.darkModeArea}>
-          <span className={styles.darkModeText}>다크모드</span>
-        </div>
       </header>
       <div className={styles.gap} />
-      <div className={styles.banner} />
+      <div className={styles.banner}>
+        <img
+          src="/images/banner.png"
+          alt="Banner"
+          className={styles.bannerImage}
+        />
+      </div>
       <div className={styles.gap} />
       <nav className={styles.navigation}>
         <div className={styles.tabContainer}>

@@ -9,7 +9,6 @@
 /* Header: 1168 * 60 */
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   width: 1168px;
   height: 60px;
@@ -31,22 +30,6 @@
   letter-spacing: -0.18px;
 }
 
-.darkModeArea {
-  display: flex;
-  align-items: center;
-  width: 55px;
-  height: 24px;
-}
-
-.darkModeText {
-  font-family: var(--typo-body01-font-family);
-  font-weight: var(--typo-body01-font-weight);
-  font-size: var(--typo-body01-font-size);
-  line-height: var(--typo-body01-line-height);
-  color: var(--gray-90);
-  letter-spacing: -0.16px;
-}
-
 /* Gap: 1168 * 24 */
 .gap {
   display: flex;
@@ -61,6 +44,13 @@
   height: 240px;
   background-color: var(--gray-20);
   border-radius: 24px;
+  overflow: hidden;
+}
+
+.bannerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Navigation: 1168 * 48 */
