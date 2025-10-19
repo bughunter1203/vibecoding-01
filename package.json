@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "stagewise": "stagewise -s",
+    "stagewise:storybook": "stagewise -a 6006 -p 6007 -s"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.5",
