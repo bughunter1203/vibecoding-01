@@ -1,0 +1,86 @@
+/* Base Button Styles */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Pretendard Variable', sans-serif;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Size Variants */
+.size-small {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+  border-radius: 6px;
+}
+
+.size-medium {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.18px;
+  border-radius: 8px;
+}
+
+.size-large {
+  height: 56px;
+  padding: 0 24px;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  border-radius: 10px;
+}
+
+/* Variant + Theme Combinations */
+
+/* Primary Variants */
+.variant-primary.theme-light {
+  background-color: var(--blue-60);
+  color: var(--color-white);
+}
+
+.variant-primary.theme-dark {
+  background-color: var(--blue-70);
+  color: var(--color-white);
+}
+
+/* Secondary Variants */
+.variant-secondary.theme-light {
+  background-color: var(--gray-10);
+  color: var(--gray-90);
+}
+
+.variant-secondary.theme-dark {
+  background-color: var(--gray-80);
+  color: var(--gray-10);
+}
+
+/* Tertiary Variants */
+.variant-tertiary.theme-light {
+  background-color: transparent;
+  color: var(--blue-60);
+  border: 1px solid var(--blue-60);
+}
+
+.variant-tertiary.theme-dark {
+  background-color: transparent;
+  color: var(--blue-40);
+  border: 1px solid var(--blue-40);
+}
