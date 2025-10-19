@@ -41,7 +41,9 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
           className={styles.input}
           {...props}
         />
-        <span className={styles.slider} />
+        <span className={styles.slider}>
+          <span className={styles.handle} />
+        </span>
       </label>
     );
   }

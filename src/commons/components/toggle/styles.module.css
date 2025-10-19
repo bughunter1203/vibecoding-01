@@ -3,33 +3,26 @@
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  position: relative;
 }
 
 .input {
   opacity: 0;
   width: 0;
   height: 0;
-  position: absolute;
 }
 
 .slider {
   display: flex;
   align-items: center;
+  padding: 4px;
   transition: background-color 0.3s ease;
-  position: relative;
 }
 
-.slider::before {
-  content: '';
+.handle {
   background-color: var(--color-white);
   border-radius: 50%;
   transition: transform 0.3s ease;
-  transform: translateX(0);
-}
-
-.input:checked + .slider::before {
-  transform: translateX(calc(100% + 6px));
+  flex-shrink: 0;
 }
 
 .input:disabled + .slider {
@@ -44,10 +37,13 @@
   border-radius: 14px;
 }
 
-.size-small .slider::before {
+.size-small .handle {
   width: 20px;
   height: 20px;
-  margin-left: 4px;
+}
+
+.size-small .input:checked + .slider .handle {
+  transform: translateX(20px);
 }
 
 .size-medium .slider {
@@ -56,10 +52,13 @@
   border-radius: 16px;
 }
 
-.size-medium .slider::before {
+.size-medium .handle {
   width: 24px;
   height: 24px;
-  margin-left: 4px;
+}
+
+.size-medium .input:checked + .slider .handle {
+  transform: translateX(26px);
 }
 
 .size-large .slider {
@@ -68,10 +67,13 @@
   border-radius: 18px;
 }
 
-.size-large .slider::before {
+.size-large .handle {
   width: 28px;
   height: 28px;
-  margin-left: 4px;
+}
+
+.size-large .input:checked + .slider .handle {
+  transform: translateX(32px);
 }
 
 /* Variant + Theme Combinations */
