@@ -1,0 +1,134 @@
+/* Base Selectbox Styles */
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid;
+  transition: border-color 0.2s ease;
+  position: relative;
+}
+
+.select {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Pretendard Variable', sans-serif;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+}
+
+.icon {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.wrapper:focus-within {
+  border-color: var(--blue-60);
+}
+
+.wrapper:has(.select:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background-color: var(--gray-05);
+}
+
+/* Size Variants */
+.size-small {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+}
+
+.size-small .select {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+}
+
+.size-small .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.size-medium {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 8px;
+}
+
+.size-medium .select {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+}
+
+.size-medium .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.size-large {
+  height: 56px;
+  padding: 0 20px;
+  border-radius: 10px;
+}
+
+.size-large .select {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.18px;
+}
+
+.size-large .icon {
+  width: 28px;
+  height: 28px;
+}
+
+/* Variant + Theme Combinations */
+
+/* Primary Variants */
+.variant-primary.theme-light {
+  background-color: var(--color-white);
+  border-color: var(--gray-30);
+  color: var(--gray-90);
+}
+
+.variant-primary.theme-dark {
+  background-color: var(--gray-90);
+  border-color: var(--gray-70);
+  color: var(--gray-10);
+}
+
+/* Secondary Variants */
+.variant-secondary.theme-light {
+  background-color: var(--gray-05);
+  border-color: var(--gray-20);
+  color: var(--gray-90);
+}
+
+.variant-secondary.theme-dark {
+  background-color: var(--gray-80);
+  border-color: var(--gray-60);
+  color: var(--gray-10);
+}
+
+/* Tertiary Variants */
+.variant-tertiary.theme-light {
+  background-color: transparent;
+  border-color: var(--blue-60);
+  color: var(--gray-90);
+}
+
+.variant-tertiary.theme-dark {
+  background-color: transparent;
+  border-color: var(--blue-40);
+  color: var(--gray-10);
+}
