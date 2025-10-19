@@ -1,0 +1,54 @@
+/* Layout Container */
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Header: 1168 * 60 */
+.header {
+  display: flex;
+  width: 1168px;
+  height: 60px;
+  background-color: lightgray;
+}
+
+/* Gap: 1168 * 24 */
+.gap {
+  display: flex;
+  width: 1168px;
+  height: 24px;
+}
+
+/* Banner: 1168 * 240 */
+.banner {
+  display: flex;
+  width: 1168px;
+  height: 240px;
+  background-color: lightblue;
+}
+
+/* Navigation: 1168 * 48 */
+.navigation {
+  display: flex;
+  width: 1168px;
+  height: 48px;
+  background-color: lightgreen;
+}
+
+/* Children: 1168 * auto */
+.children {
+  display: flex;
+  width: 1168px;
+  min-height: 100px;
+  background-color: lightyellow;
+}
+
+/* Footer: 1168 * 112 */
+.footer {
+  display: flex;
+  width: 1168px;
+  height: 112px;
+  background-color: lightcoral;
+}
