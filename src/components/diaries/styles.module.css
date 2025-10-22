@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  width: 110px;
+  width: 130px;
 }
 
 .addIcon {
@@ -52,7 +52,117 @@
   display: flex;
   width: 1168px;
   height: 936px;
-  background-color: lightgreen;
+}
+
+/* Card Grid */
+.cardGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  row-gap: 24px;
+  column-gap: 24px;
+  width: 100%;
+}
+
+/* Card */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 274px;
+  height: 296px;
+  background-color: var(--gray-white);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Image Area */
+.imageArea {
+  position: relative;
+  display: flex;
+  width: 274px;
+  height: 208px;
+  background-color: var(--gray-10);
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+.emotionImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: var(--gray-white);
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+}
+
+.closeButton svg {
+  width: 24px;
+  height: 24px;
+  color: var(--gray-90);
+}
+
+/* Content Area */
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 8px;
+  width: 274px;
+  height: 88px;
+}
+
+/* Info Row */
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 24px;
+}
+
+.emotionText {
+  font-family: var(--typo-subtitle01-font-family);
+  font-weight: var(--typo-subtitle01-font-weight);
+  font-size: var(--typo-subtitle01-font-size);
+  line-height: var(--typo-subtitle01-line-height);
+}
+
+.dateText {
+  font-family: var(--typo-body02-s-font-family);
+  font-weight: var(--typo-body02-s-font-weight);
+  font-size: var(--typo-body02-s-font-size);
+  line-height: var(--typo-body02-s-line-height);
+  color: var(--gray-50);
+}
+
+/* Title Row */
+.titleRow {
+  display: flex;
+  width: 100%;
+  height: 24px;
+}
+
+.titleText {
+  font-family: var(--typo-title01-font-family);
+  font-weight: var(--typo-title01-font-weight);
+  font-size: var(--typo-title01-font-size);
+  line-height: var(--typo-title01-line-height);
+  color: var(--gray-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Gap2: 1168 * 42 */

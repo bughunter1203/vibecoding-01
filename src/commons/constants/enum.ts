@@ -40,32 +40,32 @@ export type EmotionImageSize = 'medium' | 'small';
 export const EMOTION_CONFIG: Record<Emotion, EmotionData> = {
   [Emotion.HAPPY]: {
     label: '행복해요',
-    imageMedium: 'emotion-happy-m.svg',
-    imageSmall: 'emotion-happy-s.svg',
+    imageMedium: 'emotion-happy-m.png',
+    imageSmall: 'emotion-happy-s.png',
     color: red.red60,
   },
   [Emotion.SAD]: {
     label: '슬퍼요',
-    imageMedium: 'emotion-sad-m.svg',
-    imageSmall: 'emotion-sad-s.svg',
+    imageMedium: 'emotion-sad-m.png',
+    imageSmall: 'emotion-sad-s.png',
     color: blue.blue60,
   },
   [Emotion.ANGRY]: {
     label: '화나요',
-    imageMedium: 'emotion-angry-m.svg',
-    imageSmall: 'emotion-angry-s.svg',
+    imageMedium: 'emotion-angry-m.png',
+    imageSmall: 'emotion-angry-s.png',
     color: gray.gray60,
   },
   [Emotion.SURPRISE]: {
     label: '놀랐어요',
-    imageMedium: 'emotion-surprise-m.svg',
-    imageSmall: 'emotion-surprise-s.svg',
+    imageMedium: 'emotion-surprise-m.png',
+    imageSmall: 'emotion-surprise-s.png',
     color: yellow.yellow60,
   },
   [Emotion.ETC]: {
     label: '기타',
-    imageMedium: 'emotion-etc-m.svg',
-    imageSmall: 'emotion-etc-s.svg',
+    imageMedium: 'emotion-etc-m.png',
+    imageSmall: 'emotion-etc-s.png',
     color: green.green60,
   },
 } as const;
