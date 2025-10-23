@@ -1,0 +1,323 @@
+/* DiariesDetail 컨테이너 */
+.diariesDetail {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1168px;
+  margin: 0 auto;
+}
+
+/* Gap1: 1168 * 24 */
+.gap1 {
+  display: flex;
+  width: 1168px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Detail Title 영역 (노드 3:1073) */
+.detailTitle {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+/* 타이틀 섹션 (핵심요구사항: border-bottom 2px solid black) */
+.titleSection {
+  display: flex;
+  width: 1168px;
+  height: 36px;
+  align-items: center;
+  flex-shrink: 0;
+  border-bottom: 2px solid black;
+}
+
+.title {
+  font-family: var(--typo-headline02-font-family);
+  font-weight: var(--font-weight-bold);
+  font-size: 22px;
+  line-height: 24px;
+  letter-spacing: -0.22px;
+  color: var(--gray-black);
+  margin: 0;
+}
+
+/* 감정&날짜 섹션 */
+.metaSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 1168px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.emotionGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+}
+
+.emotionIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.emotionText {
+  font-family: var(--typo-headline03-font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  color: #EA5757;
+}
+
+.dateGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+}
+
+.dateText {
+  font-family: var(--typo-body02-s-font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+  color: var(--gray-50);
+}
+
+.dateLabel {
+  font-family: var(--typo-body02-s-font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+  color: var(--gray-50);
+}
+
+/* Gap2: 1168 * 24 */
+.gap2 {
+  display: flex;
+  width: 1168px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Detail Content 영역 (노드 3:1083) */
+.detailContent {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  height: 169px;
+  flex-shrink: 0;
+}
+
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  height: 133px;
+  flex-shrink: 0;
+}
+
+.contentLabel {
+  font-family: var(--typo-title02-font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.16px;
+  color: var(--gray-black);
+  margin: 0 0 13px 0;
+}
+
+.contentText {
+  font-family: var(--typo-body01-m-font-family);
+  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.16px;
+  color: var(--gray-80);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copyButtonArea {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 1168px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.copyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 24px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  font-family: var(--typo-body01-m-font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  color: var(--gray-90);
+}
+
+.copyButton svg {
+  width: 24px;
+  height: 24px;
+  color: #5F6368;
+  flex-shrink: 0;
+}
+
+.copyButton span {
+  white-space: nowrap;
+}
+
+.copyButton:hover {
+  opacity: 0.8;
+}
+
+/* Gap3: 1168 * 24 */
+.gap3 {
+  display: flex;
+  width: 1168px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Detail Footer 영역 (노드 3:1092) - 핵심요구사항: height 56px, border-bottom 1px solid black */
+.detailFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  width: 1168px;
+  height: 56px;
+  flex-shrink: 0;
+  border-bottom: 1px solid black;
+}
+
+/* Figma 디자인 정확도: 삭제 버튼 51px (노드 3:1095) */
+/* Specificity 증가: .detailFooter button으로 size-medium 오버라이드 */
+/* 입력 버튼과 동일한 구현 방식 적용 */
+.detailFooter button {
+  width: 51px;
+  height: 40px;
+  padding: 0;
+  min-width: unset;
+}
+
+/* Gap4: 1168 * 24 */
+.gap4 {
+  display: flex;
+  width: 1168px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Retrospect Input 영역 (노드 3:1098) */
+.retrospectInput {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  height: 85px;
+  flex-shrink: 0;
+}
+
+.retrospectLabel {
+  font-family: var(--typo-title01-font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.18px;
+  color: var(--gray-black);
+  margin: 0 0 13px 0;
+}
+
+.inputGroup {
+  display: flex;
+  gap: 16px;
+  width: 1168px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.retrospectInputField {
+  flex: 1;
+  width: 1101px;
+}
+
+/* 핵심요구사항: styles_size-medium의 min-width를 제거할 것 */
+/* Figma 디자인 정확도: 51px 버튼, 패딩 제거하여 텍스트 중앙 정렬 (노드 3:1155) */
+/* Specificity 증가: .inputGroup .submitButton으로 size-medium 오버라이드 */
+.inputGroup .submitButton {
+  width: 51px;
+  padding: 0;
+  min-width: unset;
+}
+
+/* Gap5: 1168 * 24 */
+.gap5 {
+  display: flex;
+  width: 1168px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Retrospect List 영역 (노드 3:1105) - 핵심요구사항: padding을 삭제할 것 */
+.retrospectList {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+/* 핵심요구사항: space-between을 제거하고, gap을 12px 지정할 것 */
+.retrospectItem {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 1168px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.retrospectText {
+  font-family: var(--typo-body01-m-font-family);
+  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  color: var(--gray-black);
+}
+
+.retrospectDate {
+  font-family: var(--typo-body01-m-font-family);
+  font-weight: var(--font-weight-regular);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  color: var(--gray-60);
+}
+
+.retrospectDivider {
+  width: 1168px;
+  height: 1px;
+  background-color: var(--gray-10);
+  margin: 12px 0;
+}

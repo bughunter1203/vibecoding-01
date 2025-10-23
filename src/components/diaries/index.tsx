@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import styles from "./styles.module.css";
 import Selectbox from "@/commons/components/selectbox";
 import Searchbar from "@/commons/components/searchbar";
 import Button from "@/commons/components/button";
+import Pagination from "@/commons/components/pagination";
 import { Emotion, getEmotionLabel, getEmotionImage, getEmotionColor } from "@/commons/constants/enum";
 
 // Mock 데이터
@@ -31,6 +33,9 @@ const mockDiaries: DiaryCard[] = [
 ];
 
 export default function Diaries() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 10; // Mock: 총 10페이지
+
   return (
     <div className={styles.diaries}>
       <div className={styles.gap1} />
@@ -108,7 +113,16 @@ export default function Diaries() {
         </div>
       </div>
       <div className={styles.gap3} />
-      <div className={styles.pagination}>Pagination</div>
+      <div className={styles.pagination}>
+        <Pagination
+          variant="primary"
+          size="medium"
+          theme="light"
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
+      </div>
       <div className={styles.gap4} />
     </div>
   );
