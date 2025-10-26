@@ -19,6 +19,7 @@
   align-items: center;
   width: 120px;
   height: 40px;
+  cursor: pointer;
 }
 
 .logoText {
@@ -71,6 +72,7 @@
   justify-content: center;
   width: 119px;
   height: 48px;
+  cursor: pointer;
 }
 
 .tabActive {

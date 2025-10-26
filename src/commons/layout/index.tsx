@@ -1,14 +1,23 @@
+"use client";
+
 import styles from "./styles.module.css";
+import { useNavigation } from "./hooks/useNavigation";
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
 export default function Layout({ children }: LayoutProps) {
+  const { diariesNav, picturesNav, navigateTo, navigateToLogo } = useNavigation();
+
   return (
-    <div className={styles.layout}>
+    <div className={styles.layout} data-testid="layout">
       <header className={styles.header}>
-        <div className={styles.logo}>
+        <div
+          className={styles.logo}
+          onClick={navigateToLogo}
+          data-testid="logo"
+        >
           <span className={styles.logoText}>민지의 다이어리</span>
         </div>
       </header>
@@ -23,11 +32,23 @@ export default function Layout({ children }: LayoutProps) {
       <div className={styles.gap} />
       <nav className={styles.navigation}>
         <div className={styles.tabContainer}>
-          <div className={`${styles.tab} ${styles.tabActive}`}>
-            <span className={styles.tabText}>일기보관함</span>
+          <div
+            className={`${styles.tab} ${diariesNav.isActive ? styles.tabActive : ''}`}
+            onClick={() => navigateTo(diariesNav.path)}
+            data-testid="nav-diaries"
+          >
+            <span className={diariesNav.isActive ? styles.tabText : styles.tabTextInactive}>
+              일기보관함
+            </span>
           </div>
-          <div className={styles.tab}>
-            <span className={styles.tabTextInactive}>사진보관함</span>
+          <div
+            className={`${styles.tab} ${picturesNav.isActive ? styles.tabActive : ''}`}
+            onClick={() => navigateTo(picturesNav.path)}
+            data-testid="nav-pictures"
+          >
+            <span className={picturesNav.isActive ? styles.tabText : styles.tabTextInactive}>
+              사진보관함
+            </span>
           </div>
         </div>
       </nav>
