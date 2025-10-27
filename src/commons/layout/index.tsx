@@ -2,6 +2,7 @@
 
 import styles from "./styles.module.css";
 import { useNavigation } from "./hooks/index.link.routing.hook";
+import { useLayoutArea } from "./hooks/index.area.hook";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -9,59 +10,68 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   const { diariesNav, picturesNav, navigateTo, navigateToLogo } = useNavigation();
+  const { visibility } = useLayoutArea();
 
   return (
     <div className={styles.layout} data-testid="layout">
-      <header className={styles.header}>
-        <div
-          className={styles.logo}
-          onClick={navigateToLogo}
-          data-testid="logo"
-        >
-          <span className={styles.logoText}>민지의 다이어리</span>
-        </div>
-      </header>
-      <div className={styles.gap} />
-      <div className={styles.banner}>
-        <img
-          src="/images/banner.png"
-          alt="Banner"
-          className={styles.bannerImage}
-        />
-      </div>
-      <div className={styles.gap} />
-      <nav className={styles.navigation}>
-        <div className={styles.tabContainer}>
+      {visibility.header && (
+        <header className={styles.header} data-testid="layout-header">
           <div
-            className={`${styles.tab} ${diariesNav.isActive ? styles.tabActive : ''}`}
-            onClick={() => navigateTo(diariesNav.path)}
-            data-testid="nav-diaries"
+            className={styles.logo}
+            onClick={navigateToLogo}
+            data-testid="logo"
           >
-            <span className={diariesNav.isActive ? styles.tabText : styles.tabTextInactive}>
-              일기보관함
-            </span>
+            <span className={styles.logoText}>민지의 다이어리</span>
           </div>
-          <div
-            className={`${styles.tab} ${picturesNav.isActive ? styles.tabActive : ''}`}
-            onClick={() => navigateTo(picturesNav.path)}
-            data-testid="nav-pictures"
-          >
-            <span className={picturesNav.isActive ? styles.tabText : styles.tabTextInactive}>
-              사진보관함
-            </span>
-          </div>
+        </header>
+      )}
+      {visibility.header && <div className={styles.gap} />}
+      {visibility.banner && (
+        <div className={styles.banner} data-testid="layout-banner">
+          <img
+            src="/images/banner.png"
+            alt="Banner"
+            className={styles.bannerImage}
+          />
         </div>
-      </nav>
+      )}
+      {visibility.banner && <div className={styles.gap} />}
+      {visibility.navigation && (
+        <nav className={styles.navigation} data-testid="layout-navigation">
+          <div className={styles.tabContainer}>
+            <div
+              className={`${styles.tab} ${diariesNav.isActive ? styles.tabActive : ''}`}
+              onClick={() => navigateTo(diariesNav.path)}
+              data-testid="nav-diaries"
+            >
+              <span className={diariesNav.isActive ? styles.tabText : styles.tabTextInactive}>
+                일기보관함
+              </span>
+            </div>
+            <div
+              className={`${styles.tab} ${picturesNav.isActive ? styles.tabActive : ''}`}
+              onClick={() => navigateTo(picturesNav.path)}
+              data-testid="nav-pictures"
+            >
+              <span className={picturesNav.isActive ? styles.tabText : styles.tabTextInactive}>
+                사진보관함
+              </span>
+            </div>
+          </div>
+        </nav>
+      )}
       <main className={styles.children}>{children}</main>
-      <footer className={styles.footer}>
-        <div className={styles.footerContent}>
-          <div className={styles.footerLogo}>민지의 다이어리</div>
-          <div className={styles.footerInfo}>대표 : {"{name}"}</div>
-          <div className={styles.footerCopyright}>
-            Copyright © 2024. {"{name}"} Co., Ltd.
+      {visibility.footer && (
+        <footer className={styles.footer} data-testid="layout-footer">
+          <div className={styles.footerContent}>
+            <div className={styles.footerLogo}>민지의 다이어리</div>
+            <div className={styles.footerInfo}>대표 : {"{name}"}</div>
+            <div className={styles.footerCopyright}>
+              Copyright © 2024. {"{name}"} Co., Ltd.
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }
