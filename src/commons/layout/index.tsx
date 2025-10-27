@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./styles.module.css";
-import { useNavigation } from "./hooks/useNavigation";
+import { useNavigation } from "./hooks/index.link.routing.hook";
 
 interface LayoutProps {
   children: React.ReactNode;
