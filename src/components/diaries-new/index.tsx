@@ -6,7 +6,11 @@ import Input from "@/commons/components/input";
 import Button from "@/commons/components/button";
 import { Emotion, getAllEmotions, EMOTION_CONFIG } from "@/commons/constants/enum";
 
-export default function DiariesNew() {
+interface DiariesNewProps {
+  onClose?: () => void;
+}
+
+export default function DiariesNew({ onClose }: DiariesNewProps) {
   const [selectedEmotion, setSelectedEmotion] = useState<Emotion>(Emotion.HAPPY);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -17,7 +21,7 @@ export default function DiariesNew() {
     <div className={styles.wrapper}>
       {/* Header: full * 24 */}
       <div className={styles.header}>
-        <h1 className={styles.headerTitle}>일기 쓰기</h1>
+        <h1 className={styles.headerTitle} data-testid="modal-title">일기 쓰기</h1>
       </div>
 
       {/* Gap: full * 40 */}
@@ -84,6 +88,8 @@ export default function DiariesNew() {
           theme="light"
           size="medium"
           className={styles.closeButton}
+          onClick={onClose}
+          data-testid="modal-close-button"
         >
           닫기
         </Button>

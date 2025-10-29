@@ -8,6 +8,7 @@ import Searchbar from "@/commons/components/searchbar";
 import Button from "@/commons/components/button";
 import Pagination from "@/commons/components/pagination";
 import { Emotion, getEmotionLabel, getEmotionImage, getEmotionColor } from "@/commons/constants/enum";
+import { useModalLink } from "./hooks/index.link.modal.hook";
 
 // Mock 데이터
 interface DiaryCard {
@@ -35,9 +36,10 @@ const mockDiaries: DiaryCard[] = [
 export default function Diaries() {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 10; // Mock: 총 10페이지
+  const { handleOpenWriteModal } = useModalLink();
 
   return (
-    <div className={styles.diaries}>
+    <div className={styles.diaries} data-testid="diaries-main">
       <div className={styles.gap1} />
       <div className={styles.search}>
         <div className={styles.searchLeft}>
@@ -62,6 +64,8 @@ export default function Diaries() {
           size="medium"
           theme="light"
           className={styles.writeButton}
+          onClick={handleOpenWriteModal}
+          data-testid="write-button"
         >
           <svg
             width="24"

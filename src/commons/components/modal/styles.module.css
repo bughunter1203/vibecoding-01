@@ -1,0 +1,97 @@
+/* Modal Container - 480 * 200 */
+.modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 480px;
+  height: 200px;
+  padding: 24px;
+  background-color: var(--gray-white);
+  border-radius: 24px;
+}
+
+/* 텍스트 영역 - 432 * 64 */
+.textArea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 432px;
+  height: 64px;
+}
+
+/* 제목 - 432 * 24 */
+.title {
+  font-family: var(--typo-headline01-font-family);
+  font-weight: var(--font-weight-bold);
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: -0.24px;
+  color: var(--gray-black);
+  text-align: center;
+  margin: 0;
+}
+
+/* 설명 - 432 * 24 */
+.description {
+  font-family: var(--typo-headline03-font-family);
+  font-weight: var(--font-weight-medium);
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  color: var(--gray-80);
+  text-align: center;
+  margin: 0;
+}
+
+/* 버튼 영역 - Single: 432 * 48 */
+.buttonAreaSingle {
+  display: flex;
+  width: 432px;
+  height: 48px;
+}
+
+/* Single 버튼 - 전체 너비 */
+.buttonSingle {
+  width: 100%;
+}
+
+/* 버튼 영역 - Dual: 229 * 48 (중앙 정렬) */
+.buttonAreaDual {
+  display: flex;
+  gap: 21px;
+  width: 229px;
+  height: 48px;
+}
+
+/* Dual 버튼 - 104px 고정 */
+.buttonDual {
+  width: 104px;
+  flex-shrink: 0;
+}
+
+/* Variant Styles */
+.variant-info {
+  /* 기본 스타일 유지 */
+}
+
+.variant-danger {
+  /* 추후 확장 가능 */
+}
+
+/* Theme Styles */
+.theme-light {
+  background-color: var(--gray-white);
+}
+
+.theme-dark {
+  background-color: var(--gray-90);
+}
+
+.theme-dark .title {
+  color: var(--gray-white);
+}
+
+.theme-dark .description {
+  color: var(--gray-20);
+}
