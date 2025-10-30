@@ -5,16 +5,8 @@ import Image from "next/image";
 import styles from "./styles.module.css";
 import Button from "@/commons/components/button";
 import Input from "@/commons/components/input";
-import { Emotion, getEmotionLabel, getEmotionImage } from "@/commons/constants/enum";
-
-// Mock 데이터 인터페이스
-interface DiaryDetail {
-  id: number;
-  emotion: Emotion;
-  title: string;
-  content: string;
-  date: string;
-}
+import { getEmotionLabel, getEmotionImage } from "@/commons/constants/enum";
+import { useBinding } from "./hooks/index.binding.hook";
 
 interface Retrospect {
   id: number;
@@ -22,16 +14,7 @@ interface Retrospect {
   date: string;
 }
 
-// Mock 데이터 (Emotion enum 타입 활용)
-const mockDiary: DiaryDetail = {
-  id: 1,
-  emotion: Emotion.HAPPY,
-  title: "이것은 타이틀 입니다.",
-  content: "내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다내용이 들어갑니다",
-  date: "2024. 07. 12",
-};
-
-// Mock 회고 데이터
+// Mock 회고 데이터 (임시)
 const mockRetrospects: Retrospect[] = [
   {
     id: 1,
@@ -47,9 +30,12 @@ const mockRetrospects: Retrospect[] = [
 
 export default function DiariesDetail() {
   const [retrospectInput, setRetrospectInput] = useState("");
+  const { diary, loading, notFound, formatDate } = useBinding();
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(mockDiary.content);
+    if (diary) {
+      navigator.clipboard.writeText(diary.content);
+    }
   };
 
   const handleEdit = () => {
@@ -65,30 +51,45 @@ export default function DiariesDetail() {
     setRetrospectInput("");
   };
 
+  // 로딩 중
+  if (loading) {
+    return <div className={styles.diariesDetail} data-testid="diaries-detail">로딩 중...</div>;
+  }
+
+  // 데이터 없음
+  if (notFound || !diary) {
+    return (
+      <div className={styles.diariesDetail} data-testid="diaries-detail">
+        <div data-testid="not-found-message">일기를 찾을 수 없습니다.</div>
+      </div>
+    );
+  }
+
   return (
-    <div className={styles.diariesDetail}>
+    <div className={styles.diariesDetail} data-testid="diaries-detail">
       <div className={styles.gap1} />
 
       {/* Detail Title 영역 (노드 3:1073) */}
       <div className={styles.detailTitle}>
         <div className={styles.titleSection}>
-          <h1 className={styles.title}>{mockDiary.title}</h1>
+          <h1 className={styles.title} data-testid="detail-title">{diary.title}</h1>
         </div>
         <div className={styles.metaSection}>
           <div className={styles.emotionGroup}>
             <Image
-              src={`/images/${getEmotionImage(mockDiary.emotion, "small")}`}
-              alt={getEmotionLabel(mockDiary.emotion)}
+              src={`/images/${getEmotionImage(diary.emotion, "small")}`}
+              alt={getEmotionLabel(diary.emotion)}
               width={32}
               height={32}
               className={styles.emotionIcon}
+              data-testid="detail-emotion-image"
             />
-            <span className={styles.emotionText}>
-              {getEmotionLabel(mockDiary.emotion)}
+            <span className={styles.emotionText} data-testid="detail-emotion-text">
+              {getEmotionLabel(diary.emotion)}
             </span>
           </div>
           <div className={styles.dateGroup}>
-            <span className={styles.dateText}>{mockDiary.date}</span>
+            <span className={styles.dateText} data-testid="detail-date">{formatDate(diary.createdAt)}</span>
             <span className={styles.dateLabel}>작성</span>
           </div>
         </div>
@@ -100,7 +101,7 @@ export default function DiariesDetail() {
       <div className={styles.detailContent}>
         <div className={styles.contentArea}>
           <h2 className={styles.contentLabel}>내용</h2>
-          <p className={styles.contentText}>{mockDiary.content}</p>
+          <p className={styles.contentText} data-testid="detail-content">{diary.content}</p>
         </div>
         <div className={styles.copyButtonArea}>
           <button className={styles.copyButton} onClick={handleCopy}>
