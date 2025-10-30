@@ -17,7 +17,7 @@ export function useModalLink() {
   const handleOpenWriteModal = () => {
     openModal(
       <div data-testid="modal-wrapper">
-        <DiariesNew onClose={closeModal} />
+        <DiariesNew />
       </div>
     );
   };

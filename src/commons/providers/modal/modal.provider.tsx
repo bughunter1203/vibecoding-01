@@ -1,12 +1,17 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
+import { createPortal } from "react-dom";
+
+interface Modal {
+  id: string;
+  content: ReactNode;
+}
 
 interface ModalContextType {
-  isOpen: boolean;
   openModal: (content: ReactNode) => void;
   closeModal: () => void;
+  closeAllModals: () => void;
 }
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
@@ -14,7 +19,7 @@ const ModalContext = createContext<ModalContextType | undefined>(undefined);
 export const useModal = () => {
   const context = useContext(ModalContext);
   if (!context) {
-    throw new Error('useModal must be used within ModalProvider');
+    throw new Error("useModal must be used within ModalProvider");
   }
   return context;
 };
@@ -24,39 +29,63 @@ interface ModalProviderProps {
 }
 
 export default function ModalProvider({ children }: ModalProviderProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [modalContent, setModalContent] = useState<ReactNode>(null);
+  const [modals, setModals] = useState<Modal[]>([]);
 
+  // 모달 열기 (중첩 지원)
   const openModal = useCallback((content: ReactNode) => {
-    setModalContent(content);
-    setIsOpen(true);
+    const id = `modal-${Date.now()}-${Math.random()}`;
+    setModals((prev) => [...prev, { id, content }]);
   }, []);
 
+  // 가장 최근 모달 닫기
   const closeModal = useCallback(() => {
-    setIsOpen(false);
-    setModalContent(null);
+    setModals((prev) => prev.slice(0, -1));
   }, []);
+
+  // 모든 모달 닫기
+  const closeAllModals = useCallback(() => {
+    setModals([]);
+  }, []);
+
+  // body 스크롤 제어
+  useEffect(() => {
+    if (modals.length > 0) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [modals.length]);
 
   return (
-    <ModalContext.Provider value={{ isOpen, openModal, closeModal }}>
+    <ModalContext.Provider value={{ openModal, closeModal, closeAllModals }}>
       {children}
-      {isOpen &&
-        typeof window !== 'undefined' &&
-        createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center" data-testid="modal-overlay">
-            {/* Backdrop */}
+      {typeof window !== "undefined" &&
+        modals.map((modal, index) =>
+          createPortal(
             <div
-              className="absolute inset-0 bg-black/50"
-              onClick={closeModal}
-              aria-hidden="true"
-              data-testid="modal-backdrop"
-            />
-            {/* Modal wrapper - max-w-md, w-full 제거됨 */}
-            <div className="relative bg-white rounded-lg shadow-xl">
-              {modalContent}
-            </div>
-          </div>,
-          document.body
+              key={modal.id}
+              className="fixed inset-0 flex items-center justify-center"
+              style={{ zIndex: 50 + index }}
+              data-testid={`modal-overlay-${index}`}
+            >
+              {/* Backdrop - 각 모달마다 독립적으로 생성 */}
+              <div
+                className="absolute inset-0 bg-black/50"
+                onClick={index === modals.length - 1 ? closeModal : undefined}
+                aria-hidden="true"
+                data-testid={`modal-backdrop-${index}`}
+              />
+              {/* Modal Content */}
+              <div className="relative bg-white rounded-lg shadow-xl">
+                {modal.content}
+              </div>
+            </div>,
+            document.body
+          )
         )}
     </ModalContext.Provider>
   );

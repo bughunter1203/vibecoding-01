@@ -65,9 +65,10 @@
 }
 
 /* Dual 버튼 - 104px 고정 */
-.buttonDual {
+.buttonAreaDual .buttonDual {
   width: 104px;
   flex-shrink: 0;
+  padding: 0 8px;
 }
 
 /* Variant Styles */

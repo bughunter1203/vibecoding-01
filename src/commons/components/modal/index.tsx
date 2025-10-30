@@ -65,6 +65,7 @@ export default function Modal({
             theme="light"
             onClick={onCancel}
             className={styles.buttonDual}
+            data-testid="continue-button"
           >
             {cancelText}
           </Button>
@@ -74,6 +75,7 @@ export default function Modal({
             theme="light"
             onClick={onConfirm}
             className={styles.buttonDual}
+            data-testid="cancel-button"
           >
             {confirmText}
           </Button>

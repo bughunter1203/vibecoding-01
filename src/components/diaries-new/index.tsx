@@ -1,24 +1,21 @@
 "use client";
 
-import { useState } from "react";
 import styles from "./styles.module.css";
 import Input from "@/commons/components/input";
 import Button from "@/commons/components/button";
-import { Emotion, getAllEmotions, EMOTION_CONFIG } from "@/commons/constants/enum";
+import { getAllEmotions, EMOTION_CONFIG } from "@/commons/constants/enum";
+import { useModalClose } from "./hooks/index.link.modal.close.hook";
+import { useDiaryForm } from "./hooks/index.form.hook";
 
-interface DiariesNewProps {
-  onClose?: () => void;
-}
-
-export default function DiariesNew({ onClose }: DiariesNewProps) {
-  const [selectedEmotion, setSelectedEmotion] = useState<Emotion>(Emotion.HAPPY);
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+export default function DiariesNew() {
+  const { handleOpenCloseConfirmModal } = useModalClose();
+  const { register, handleSubmit, isValid, watch } = useDiaryForm();
 
   const emotions = getAllEmotions();
+  const selectedEmotion = watch("emotion");
 
   return (
-    <div className={styles.wrapper}>
+    <form className={styles.wrapper} onSubmit={handleSubmit}>
       {/* Header: full * 24 */}
       <div className={styles.header}>
         <h1 className={styles.headerTitle} data-testid="modal-title">일기 쓰기</h1>
@@ -35,10 +32,9 @@ export default function DiariesNew({ onClose }: DiariesNewProps) {
             <label key={emotion} className={styles.emotionLabel}>
               <input
                 type="radio"
-                name="emotion"
                 value={emotion}
+                {...register("emotion")}
                 checked={selectedEmotion === emotion}
-                onChange={() => setSelectedEmotion(emotion)}
                 className={styles.emotionRadio}
               />
               <span className={styles.emotionText}>{EMOTION_CONFIG[emotion].label}</span>
@@ -58,9 +54,9 @@ export default function DiariesNew({ onClose }: DiariesNewProps) {
           theme="light"
           size="medium"
           placeholder="제목을 입력합니다."
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
           className={styles.titleInput}
+          data-testid="title-input"
+          {...register("title")}
         />
       </div>
 
@@ -73,8 +69,8 @@ export default function DiariesNew({ onClose }: DiariesNewProps) {
         <textarea
           className={styles.contentTextarea}
           placeholder="내용을 입력합니다."
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
+          data-testid="content-input"
+          {...register("content")}
         />
       </div>
 
@@ -88,8 +84,9 @@ export default function DiariesNew({ onClose }: DiariesNewProps) {
           theme="light"
           size="medium"
           className={styles.closeButton}
-          onClick={onClose}
-          data-testid="modal-close-button"
+          onClick={handleOpenCloseConfirmModal}
+          data-testid="diaries-close-button"
+          type="button"
         >
           닫기
         </Button>
@@ -98,10 +95,13 @@ export default function DiariesNew({ onClose }: DiariesNewProps) {
           theme="light"
           size="medium"
           className={styles.submitButton}
+          disabled={!isValid}
+          data-testid="submit-button"
+          type="submit"
         >
           등록하기
         </Button>
       </div>
-    </div>
+    </form>
   );
 }
