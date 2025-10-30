@@ -7,36 +7,15 @@ import Selectbox from "@/commons/components/selectbox";
 import Searchbar from "@/commons/components/searchbar";
 import Button from "@/commons/components/button";
 import Pagination from "@/commons/components/pagination";
-import { Emotion, getEmotionLabel, getEmotionImage, getEmotionColor } from "@/commons/constants/enum";
+import { getEmotionLabel, getEmotionImage, getEmotionColor } from "@/commons/constants/enum";
 import { useModalLink } from "./hooks/index.link.modal.hook";
-
-// Mock 데이터
-interface DiaryCard {
-  id: number;
-  emotion: Emotion;
-  date: string;
-  title: string;
-}
-
-const mockDiaries: DiaryCard[] = [
-  { id: 1, emotion: Emotion.SAD, date: "2024. 03. 12", title: "타이틀 영역 입니다. 한줄까지만 노출 됩니다." },
-  { id: 2, emotion: Emotion.SURPRISE, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 3, emotion: Emotion.ANGRY, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 4, emotion: Emotion.HAPPY, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 5, emotion: Emotion.ETC, date: "2024. 03. 12", title: "타이틀 영역 입니다. 한줄까지만 노출 됩니다." },
-  { id: 6, emotion: Emotion.SURPRISE, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 7, emotion: Emotion.ANGRY, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 8, emotion: Emotion.HAPPY, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 9, emotion: Emotion.SAD, date: "2024. 03. 12", title: "타이틀 영역 입니다. 한줄까지만 노출 됩니다." },
-  { id: 10, emotion: Emotion.SURPRISE, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 11, emotion: Emotion.ANGRY, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-  { id: 12, emotion: Emotion.HAPPY, date: "2024. 03. 12", title: "타이틀 영역 입니다." },
-];
+import { useBinding } from "./hooks/index.binding.hook";
 
 export default function Diaries() {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 10; // Mock: 총 10페이지
   const { handleOpenWriteModal } = useModalLink();
+  const { diaries, formatDate } = useBinding();
 
   return (
     <div className={styles.diaries} data-testid="diaries-main">
@@ -82,8 +61,8 @@ export default function Diaries() {
       <div className={styles.gap2} />
       <div className={styles.main}>
         <div className={styles.cardGrid}>
-          {mockDiaries.map((diary) => (
-            <div key={diary.id} className={styles.card}>
+          {diaries.map((diary) => (
+            <div key={diary.id} className={styles.card} data-testid={`diary-card-${diary.id}`}>
               <div className={styles.imageArea}>
                 <Image
                   src={`/images/${getEmotionImage(diary.emotion, "medium")}`}
@@ -103,13 +82,14 @@ export default function Diaries() {
                   <span
                     className={styles.emotionText}
                     style={{ color: getEmotionColor(diary.emotion) }}
+                    data-testid={`emotion-text-${diary.id}`}
                   >
                     {getEmotionLabel(diary.emotion)}
                   </span>
-                  <span className={styles.dateText}>{diary.date}</span>
+                  <span className={styles.dateText} data-testid={`date-text-${diary.id}`}>{formatDate(diary.createdAt)}</span>
                 </div>
                 <div className={styles.titleRow}>
-                  <span className={styles.titleText}>{diary.title}</span>
+                  <span className={styles.titleText} data-testid={`title-text-${diary.id}`}>{diary.title}</span>
                 </div>
               </div>
             </div>
