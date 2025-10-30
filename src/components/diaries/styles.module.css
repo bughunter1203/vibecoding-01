@@ -73,6 +73,7 @@
   background-color: var(--gray-white);
   border-radius: 16px;
   overflow: hidden;
+  cursor: pointer;
 }
 
 /* Image Area */

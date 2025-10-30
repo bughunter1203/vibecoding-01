@@ -10,12 +10,14 @@ import Pagination from "@/commons/components/pagination";
 import { getEmotionLabel, getEmotionImage, getEmotionColor } from "@/commons/constants/enum";
 import { useModalLink } from "./hooks/index.link.modal.hook";
 import { useBinding } from "./hooks/index.binding.hook";
+import { useCardRouting } from "./hooks/index.link.routing.hook";
 
 export default function Diaries() {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 10; // Mock: 총 10페이지
   const { handleOpenWriteModal } = useModalLink();
   const { diaries, formatDate } = useBinding();
+  const { handleCardClick } = useCardRouting();
 
   return (
     <div className={styles.diaries} data-testid="diaries-main">
@@ -62,7 +64,12 @@ export default function Diaries() {
       <div className={styles.main}>
         <div className={styles.cardGrid}>
           {diaries.map((diary) => (
-            <div key={diary.id} className={styles.card} data-testid={`diary-card-${diary.id}`}>
+            <div
+              key={diary.id}
+              className={styles.card}
+              data-testid={`diary-card-${diary.id}`}
+              onClick={() => handleCardClick(diary.id)}
+            >
               <div className={styles.imageArea}>
                 <Image
                   src={`/images/${getEmotionImage(diary.emotion, "medium")}`}
@@ -71,7 +78,13 @@ export default function Diaries() {
                   height={200}
                   className={styles.emotionImage}
                 />
-                <button className={styles.closeButton}>
+                <button
+                  className={styles.closeButton}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    // 삭제 로직 추후 구현
+                  }}
+                >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
                   </svg>
