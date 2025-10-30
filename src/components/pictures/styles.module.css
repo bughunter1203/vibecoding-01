@@ -1,0 +1,35 @@
+/* Pictures Container */
+.pictures {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Gap1: 1168 * 32 */
+.gap1 {
+  display: flex;
+  width: 1168px;
+  height: 32px;
+}
+
+/* Filter: 1168 * 48 */
+.filter {
+  display: flex;
+  width: 1168px;
+  height: 48px;
+}
+
+/* Gap2: 1168 * 42 */
+.gap2 {
+  display: flex;
+  width: 1168px;
+  height: 42px;
+}
+
+/* Main: 1168 * auto */
+.main {
+  display: flex;
+  width: 1168px;
+  min-height: 100px;
+}
