@@ -31,11 +31,11 @@
   height: 42px;
 }
 
-/* Main: 1168 * 6760 */
+/* Main: 1168 * auto */
 .main {
   display: flex;
   width: 1168px;
-  min-height: 6760px;
+  min-height: auto;
 }
 
 /* Picture Grid - 2열 그리드 */
@@ -43,15 +43,14 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
-  row-gap: 40px;
-  column-gap: 24px;
+  gap: 40px;
   width: 100%;
 }
 
 /* Picture Card - 640 * 640 */
 .pictureCard {
   display: flex;
+  flex: 0 0 640px;
   width: 640px;
   height: 640px;
   border-radius: 24px;
