@@ -76,3 +76,13 @@
 .signupLink:hover {
   text-decoration: underline;
 }
+
+/* Error Message */
+.error {
+  font-family: var(--typo-body03-font-family);
+  font-weight: var(--typo-body03-font-weight);
+  font-size: var(--typo-body03-font-size);
+  line-height: var(--typo-body03-line-height);
+  color: var(--red-40);
+  margin-top: 4px;
+}
