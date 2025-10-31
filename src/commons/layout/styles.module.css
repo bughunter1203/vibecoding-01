@@ -10,6 +10,7 @@
 .header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   width: 1168px;
   height: 60px;
 }
@@ -29,6 +30,25 @@
   line-height: var(--typo-title01-line-height);
   color: var(--gray-black);
   letter-spacing: -0.18px;
+}
+
+/* Auth Status */
+.authStatus {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.userName {
+  font-family: var(--typo-body02-m-font-family);
+  font-weight: var(--typo-body02-m-font-weight);
+  font-size: var(--typo-body02-m-font-size);
+  line-height: var(--typo-body02-m-line-height);
+  color: var(--gray-90);
+}
+
+.logoutButton {
+  min-width: 80px;
 }
 
 /* Gap: 1168 * 24 */

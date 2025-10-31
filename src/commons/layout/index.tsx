@@ -1,8 +1,10 @@
 "use client";
 
 import styles from "./styles.module.css";
+import Button from "@/commons/components/button";
 import { useNavigation } from "./hooks/index.link.routing.hook";
 import { useLayoutArea } from "./hooks/index.area.hook";
+import { useAuth } from "@/commons/providers/auth/auth.provider";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -11,6 +13,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const { diariesNav, picturesNav, navigateTo, navigateToLogo } = useNavigation();
   const { visibility } = useLayoutArea();
+  const { isLoggedIn, user } = useAuth();
 
   return (
     <div className={styles.layout} data-testid="layout">
@@ -23,6 +26,21 @@ export default function Layout({ children }: LayoutProps) {
           >
             <span className={styles.logoText}>민지의 다이어리</span>
           </div>
+
+          {/* 로그인 상태 UI */}
+          {isLoggedIn && user && (
+            <div className={styles.authStatus}>
+              <span className={styles.userName}>{user.name}</span>
+              <Button
+                variant="secondary"
+                size="small"
+                theme="light"
+                className={styles.logoutButton}
+              >
+                로그아웃
+              </Button>
+            </div>
+          )}
         </header>
       )}
       {visibility.header && <div className={styles.gap} />}
