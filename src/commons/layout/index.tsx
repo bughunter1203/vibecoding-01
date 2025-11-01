@@ -13,7 +13,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const { diariesNav, picturesNav, navigateTo, navigateToLogo } = useNavigation();
   const { visibility } = useLayoutArea();
-  const { isLoggedIn, user } = useAuth();
+  const { isLoggedIn, user, login, logout } = useAuth();
 
   return (
     <div className={styles.layout} data-testid="layout">
@@ -27,19 +27,31 @@ export default function Layout({ children }: LayoutProps) {
             <span className={styles.logoText}>민지의 다이어리</span>
           </div>
 
-          {/* 로그인 상태 UI */}
-          {isLoggedIn && user && (
+          {/* 인증 상태 UI */}
+          {isLoggedIn && user ? (
             <div className={styles.authStatus}>
-              <span className={styles.userName}>{user.name}</span>
+              <span className={styles.userName} data-testid="user-name">{user.name}</span>
               <Button
                 variant="secondary"
                 size="small"
                 theme="light"
                 className={styles.logoutButton}
+                onClick={logout}
+                data-testid="logout-button"
               >
                 로그아웃
               </Button>
             </div>
+          ) : (
+            <Button
+              variant="primary"
+              size="small"
+              theme="light"
+              onClick={login}
+              data-testid="login-button"
+            >
+              로그인
+            </Button>
           )}
         </header>
       )}

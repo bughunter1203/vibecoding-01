@@ -3,7 +3,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useModal } from "@/commons/providers/modal/modal.provider";
 import Modal from "@/commons/components/modal";
@@ -113,7 +112,6 @@ const fetchUserLoggedIn = async (
  * - GraphQL API로 로그인 및 사용자 정보 조회
  */
 export function useLoginForm() {
-  const router = useRouter();
   const { openModal, closeAllModals } = useModal();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -144,7 +142,7 @@ export function useLoginForm() {
           confirmText="확인"
           onConfirm={() => {
             closeAllModals();
-            router.push(PATHS.DIARIES.LIST);
+            window.location.href = PATHS.DIARIES.LIST;
           }}
         />
       </div>
