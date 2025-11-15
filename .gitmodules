@@ -1,0 +1,3 @@
+[submodule "reference/my-skills"]
+	path = reference/my-skills
+	url = https://github.com/bear2u/my-skills.git
