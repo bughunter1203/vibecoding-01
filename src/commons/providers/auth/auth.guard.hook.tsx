@@ -40,14 +40,6 @@ export default function useAuthGuard() {
   const hasShownModalRef = useRef(false);
 
   /**
-   * 테스트 환경 체크
-   * - 실제환경: 항상 "비로그인 유저"를 기본으로 하여, 로그인검사를 패스하지말고, 검사할 것.
-   * - 테스트환경: 항상 "로그인 유저"를 기본으로 하여, 로그인검사를 패스할 것.
-   */
-  const isTestEnv = typeof window !== "undefined" &&
-    (process.env.NEXT_PUBLIC_TEST_ENV === "test" || window.__TEST_BYPASS__ === true);
-
-  /**
    * 로그인 확인 모달 표시
    */
   const showLoginModal = useCallback(() => {
@@ -57,7 +49,7 @@ export default function useAuthGuard() {
         actions="dual"
         title="로그인 필요"
         description="로그인하시겠습니까?"
-        confirmText="로그인하러가기"
+        confirmText="로그인"
         cancelText="취소"
         onConfirm={() => {
           closeAllModals();
@@ -77,8 +69,16 @@ export default function useAuthGuard() {
    * @returns 권한이 있으면 액션 실행, 없으면 모달 표시
    */
   const guardAction = useCallback((action: () => void) => {
+    /**
+     * 테스트 환경 체크
+     * - 실제환경: 항상 "비로그인 유저"를 기본으로 하여, 로그인검사를 패스하지말고, 검사할 것.
+     * - 테스트환경: 항상 "로그인 유저"를 기본으로 하여, 로그인검사를 패스할 것.
+     */
+    const isTestEnv = typeof window !== "undefined" &&
+      (process.env.NEXT_PUBLIC_TEST_ENV === "test" || window.__TEST_BYPASS__ === true);
+
     // 테스트환경: 로그인검사 패스 (window.__TEST_BYPASS__ === false인 경우에만 검사)
-    if (isTestEnv && window.__TEST_BYPASS__ !== false) {
+    if (isTestEnv && typeof window !== "undefined" && window.__TEST_BYPASS__ !== false) {
       action();
       return;
     }
@@ -95,7 +95,7 @@ export default function useAuthGuard() {
         showLoginModal();
       }
     }
-  }, [isLoggedIn, isTestEnv, showLoginModal]);
+  }, [isLoggedIn, showLoginModal]);
 
   return {
     guardAction,

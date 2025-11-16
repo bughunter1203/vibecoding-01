@@ -40,5 +40,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     stdout: 'pipe',
     stderr: 'pipe',
+    env: {
+      NEXT_PUBLIC_TEST_ENV: 'test',
+    },
   },
 });
