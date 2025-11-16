@@ -4,9 +4,11 @@ import Image from "next/image";
 import styles from "./styles.module.css";
 import Selectbox from "@/commons/components/selectbox";
 import { useBinding } from "./hooks/index.binding.hook";
+import { useFilter } from "./hooks/index.filter.hook";
 
 export default function Pictures() {
   const { images, isLoading, isError, isFetchingNextPage, loadMoreRef } = useBinding();
+  const { filterType, imageSize, handleFilterChange } = useFilter();
 
   // 에러 상태
   if (isError) {
@@ -30,8 +32,13 @@ export default function Pictures() {
           size="medium"
           theme="light"
           className={styles.selectbox}
+          value={filterType}
+          onChange={handleFilterChange}
+          data-testid="filter-selectbox"
         >
-          <option value="default">기본</option>
+          <option value="DEFAULT">기본</option>
+          <option value="LANDSCAPE">가로형</option>
+          <option value="PORTRAIT">세로형</option>
         </Selectbox>
       </div>
 
@@ -57,13 +64,17 @@ export default function Pictures() {
               <div
                 key={`${imageUrl}-${index}`}
                 className={styles.pictureCard}
+                style={{
+                  width: `${imageSize.width}px`,
+                  height: `${imageSize.height}px`,
+                }}
                 data-testid={`picture-card-${index}`}
               >
                 <Image
                   src={imageUrl}
                   alt={`강아지 사진 ${index + 1}`}
-                  width={640}
-                  height={640}
+                  width={imageSize.width}
+                  height={imageSize.height}
                   className={styles.pictureImage}
                 />
               </div>

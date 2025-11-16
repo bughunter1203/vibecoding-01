@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import styles from "./styles.module.css";
 import Button from "@/commons/components/button";
 import Input from "@/commons/components/input";
 import { getEmotionLabel, getEmotionImage } from "@/commons/constants/enum";
 import { useBinding } from "./hooks/index.binding.hook";
+import { useRetrospectForm } from "./hooks/index.retrospect.form.hook";
 
 interface Retrospect {
   id: number;
@@ -29,8 +29,8 @@ const mockRetrospects: Retrospect[] = [
 ];
 
 export default function DiariesDetail() {
-  const [retrospectInput, setRetrospectInput] = useState("");
   const { diary, loading, notFound, formatDate } = useBinding();
+  const { register, handleSubmit, isValid } = useRetrospectForm();
 
   const handleCopy = () => {
     if (diary) {
@@ -44,11 +44,6 @@ export default function DiariesDetail() {
 
   const handleDelete = () => {
     console.log("삭제 버튼 클릭");
-  };
-
-  const handleRetrospectSubmit = () => {
-    console.log("회고 입력:", retrospectInput);
-    setRetrospectInput("");
   };
 
   // 로딩 중
@@ -138,7 +133,7 @@ export default function DiariesDetail() {
       <div className={styles.gap4} />
 
       {/* Retrospect Input 영역 (노드 3:1098) */}
-      <div className={styles.retrospectInput}>
+      <form onSubmit={handleSubmit} className={styles.retrospectInput}>
         <h2 className={styles.retrospectLabel}>회고</h2>
         <div className={styles.inputGroup}>
           <Input
@@ -146,21 +141,23 @@ export default function DiariesDetail() {
             size="medium"
             theme="light"
             placeholder="회고를 남겨보세요."
-            value={retrospectInput}
-            onChange={(e) => setRetrospectInput(e.target.value)}
+            {...register("content")}
             className={styles.retrospectInputField}
+            data-testid="retrospect-input"
           />
           <Button
             variant="primary"
             size="medium"
             theme="light"
-            onClick={handleRetrospectSubmit}
+            type="submit"
+            disabled={!isValid}
             className={styles.submitButton}
+            data-testid="retrospect-submit-button"
           >
             입력
           </Button>
         </div>
-      </div>
+      </form>
 
       <div className={styles.gap5} />
 

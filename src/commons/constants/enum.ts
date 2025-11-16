@@ -139,6 +139,67 @@ export const isEmotion = (value: unknown): value is Emotion => {
 };
 
 /**
+ * PictureFilter Enum
+ * 사진 필터 상태 enum
+ */
+export enum PictureFilter {
+  DEFAULT = 'DEFAULT',
+  LANDSCAPE = 'LANDSCAPE',
+  PORTRAIT = 'PORTRAIT',
+}
+
+/**
+ * Picture Filter Size Interface
+ * 사진 필터 크기 인터페이스
+ */
+export interface PictureFilterSize {
+  width: number;
+  height: number;
+}
+
+/**
+ * Picture Filter Configuration
+ * 사진 필터 설정 데이터
+ */
+export const PICTURE_FILTER_SIZE_MAP: Record<PictureFilter, PictureFilterSize> = {
+  [PictureFilter.DEFAULT]: { width: 640, height: 640 },
+  [PictureFilter.LANDSCAPE]: { width: 640, height: 480 },
+  [PictureFilter.PORTRAIT]: { width: 480, height: 640 },
+} as const;
+
+/**
+ * Picture Filter Helper Functions
+ */
+
+/**
+ * 필터에 따른 이미지 크기를 가져옴
+ */
+export const getPictureFilterSize = (filter: PictureFilter): PictureFilterSize => {
+  return PICTURE_FILTER_SIZE_MAP[filter];
+};
+
+/**
+ * 모든 필터를 가져옴
+ */
+export const getAllPictureFilters = (): PictureFilter[] => {
+  return Object.values(PictureFilter);
+};
+
+/**
+ * PictureFilter 유효성 검증
+ */
+export const isValidPictureFilter = (value: string): value is PictureFilter => {
+  return Object.values(PictureFilter).includes(value as PictureFilter);
+};
+
+/**
+ * Type Guards
+ */
+export const isPictureFilter = (value: unknown): value is PictureFilter => {
+  return typeof value === 'string' && isValidPictureFilter(value);
+};
+
+/**
  * Default Export
  */
 const emotionModule = {

@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const agentIndex = Number(process.env.PLAYWRIGHT_AGENT_INDEX ?? 0);
+const basePort = 3000 + agentIndex;
+const baseURL = `http://localhost:${basePort}`;
+
 export default defineConfig({
   testDir: './src',
   testMatch: '**/*.spec.ts',
@@ -10,7 +14,7 @@ export default defineConfig({
   reporter: 'html',
   timeout: 30000,
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL,
     trace: 'on-first-retry',
     actionTimeout: 10000,
     navigationTimeout: 10000,
@@ -35,12 +39,13 @@ export default defineConfig({
 
   webServer: {
     command: 'npm run dev',
-    port: 3000,
+    port: basePort,
     timeout: 120 * 1000,
     reuseExistingServer: !process.env.CI,
     stdout: 'pipe',
     stderr: 'pipe',
     env: {
+      PORT: String(basePort),
       NEXT_PUBLIC_TEST_ENV: 'test',
     },
   },
