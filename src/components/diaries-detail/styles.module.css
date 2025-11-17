@@ -321,3 +321,124 @@
   background-color: var(--gray-10);
   margin: 12px 0;
 }
+
+/* Edit Form 영역 (노드 3:1224 - 수정 중) */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  flex-shrink: 0;
+}
+
+/* 기분 선택 영역 */
+.editEmotionArea {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  height: 64px;
+  flex-shrink: 0;
+  margin-bottom: 24px;
+}
+
+.editEmotionLabel {
+  font-family: var(--typo-headline03-font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  color: var(--gray-black);
+  margin: 0 0 16px 0;
+}
+
+.editEmotionOptions {
+  display: flex;
+  gap: 20px;
+}
+
+.editEmotionSelect {
+  width: 150px;
+  height: 24px;
+  font-family: var(--typo-body01-m-font-family);
+  font-weight: var(--font-weight-medium);
+  font-size: 18px;
+  letter-spacing: -0.18px;
+  color: var(--gray-80);
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+/* 제목 입력 영역 */
+.editTitleArea {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  height: 76px;
+  flex-shrink: 0;
+  margin-bottom: 24px;
+}
+
+.editInputLabel {
+  font-family: var(--typo-body02-s-font-family);
+  font-weight: var(--font-weight-medium);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+  color: var(--gray-80);
+  margin: 0 0 8px 0;
+}
+
+.editTitleInput {
+  width: 1168px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+/* 내용 입력 영역 */
+.editContentArea {
+  display: flex;
+  flex-direction: column;
+  width: 1168px;
+  height: 156px;
+  flex-shrink: 0;
+  margin-bottom: 24px;
+}
+
+.editContentTextarea {
+  width: 1168px;
+  height: 128px;
+  padding: 12px 16px;
+  border: 1px solid #d4d3d3;
+  border-radius: 8px;
+  font-family: var(--typo-body01-m-font-family);
+  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  color: var(--gray-black);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.editContentTextarea:focus {
+  outline: none;
+  border-color: var(--gray-black);
+}
+
+/* 버튼 영역 */
+.editButtonArea {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  width: 1168px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.editButtonArea button {
+  width: 104px;
+  height: 48px;
+  padding: 0;
+  min-width: unset;
+}
