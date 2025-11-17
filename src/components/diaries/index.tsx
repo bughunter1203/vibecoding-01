@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import styles from "./styles.module.css";
 import Selectbox from "@/commons/components/selectbox";
@@ -11,13 +10,17 @@ import { getEmotionLabel, getEmotionImage, getEmotionColor } from "@/commons/con
 import { useModalLink } from "./hooks/index.link.modal.hook";
 import { useBinding } from "./hooks/index.binding.hook";
 import { useCardRouting } from "./hooks/index.link.routing.hook";
+import { useSearch } from "./hooks/index.search.hook";
+import { useFilter } from "./hooks/index.filter.hook";
+import { usePagination } from "./hooks/index.pagination.hook";
 
 export default function Diaries() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 10; // Mock: 총 10페이지
   const { handleOpenWriteModal } = useModalLink();
   const { diaries, formatDate } = useBinding();
   const { handleCardClick } = useCardRouting();
+  const { handleSearch, filteredDiaries } = useSearch(diaries);
+  const { emotionFilter, handleFilterChange, filteredByEmotion } = useFilter(filteredDiaries);
+  const { currentPage, totalPages, paginatedDiaries, handlePageChange } = usePagination(filteredByEmotion);
 
   return (
     <div className={styles.diaries} data-testid="diaries-main">
@@ -29,8 +32,15 @@ export default function Diaries() {
             size="medium"
             theme="light"
             className={styles.selectbox}
+            value={emotionFilter}
+            onChange={handleFilterChange}
+            data-testid="emotion-filter-selectbox"
           >
-            <option value="all">전체</option>
+            <option value="ALL">전체</option>
+            <option value="HAPPY">행복해요</option>
+            <option value="SAD">슬퍼요</option>
+            <option value="SURPRISE">놀랐어요</option>
+            <option value="ANGRY">화나요</option>
           </Selectbox>
           <Searchbar
             variant="primary"
@@ -38,6 +48,8 @@ export default function Diaries() {
             theme="light"
             placeholder="검색어를 입력해 주세요."
             className={styles.searchbar}
+            onSearch={handleSearch}
+            data-testid="search-input"
           />
         </div>
         <Button
@@ -63,7 +75,7 @@ export default function Diaries() {
       <div className={styles.gap2} />
       <div className={styles.main}>
         <div className={styles.cardGrid}>
-          {diaries.map((diary) => (
+          {paginatedDiaries.map((diary) => (
             <div
               key={diary.id}
               className={styles.card}
@@ -117,7 +129,7 @@ export default function Diaries() {
           theme="light"
           currentPage={currentPage}
           totalPages={totalPages}
-          onPageChange={setCurrentPage}
+          onPageChange={handlePageChange}
         />
       </div>
       <div className={styles.gap4} />

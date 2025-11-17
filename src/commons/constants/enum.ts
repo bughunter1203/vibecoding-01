@@ -18,6 +18,18 @@ export enum Emotion {
 }
 
 /**
+ * Diary Filter Enum
+ * 일기 감정 필터 enum
+ */
+export enum DiaryFilter {
+  ALL = 'ALL',
+  HAPPY = 'HAPPY',
+  SAD = 'SAD',
+  ANGRY = 'ANGRY',
+  SURPRISE = 'SURPRISE',
+}
+
+/**
  * Emotion Data Interface
  * 감정 데이터 인터페이스
  */
