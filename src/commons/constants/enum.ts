@@ -171,12 +171,22 @@ export interface PictureFilterSize {
 
 /**
  * Picture Filter Configuration
- * 사진 필터 설정 데이터
+ * 사진 필터 설정 데이터 (데스크톱)
  */
 export const PICTURE_FILTER_SIZE_MAP: Record<PictureFilter, PictureFilterSize> = {
   [PictureFilter.DEFAULT]: { width: 640, height: 640 },
   [PictureFilter.LANDSCAPE]: { width: 640, height: 480 },
   [PictureFilter.PORTRAIT]: { width: 480, height: 640 },
+} as const;
+
+/**
+ * Picture Filter Configuration (Mobile)
+ * 사진 필터 설정 데이터 (모바일, ≤767px)
+ */
+export const PICTURE_FILTER_SIZE_MAP_MOBILE: Record<PictureFilter, PictureFilterSize> = {
+  [PictureFilter.DEFAULT]: { width: 280, height: 280 },
+  [PictureFilter.LANDSCAPE]: { width: 280, height: 210 },
+  [PictureFilter.PORTRAIT]: { width: 280, height: 372 },
 } as const;
 
 /**

@@ -108,6 +108,7 @@ nav:
   - Claude & AI Tools:
       - Skill Creator 가이드: SKILL_CREATOR_GUIDE.md
       - Claude Skills 가이드: claude-skills-guide.md
+      - TDD Slash Commands 가이드: TDD_SLASH_COMMANDS_GUIDE.md
       - Untitled UI Claude 가이드: untitled-ui-claude-guide.md
       - Untitled UI 설정 가이드: untitled-ui-purchased-setup-guide.md
 

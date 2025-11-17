@@ -9,16 +9,16 @@
 /* Gap1: 1168 * 32 */
 .gap1 {
   display: flex;
-  width: 1168px;
+  width: 100%;
   height: 32px;
 }
 
-/* Search: 1168 * 48 */
+/* Search: 1168 * 48 (Desktop) */
 .search {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 1168px;
+  width: 100%;
   height: 48px;
 }
 
@@ -47,11 +47,57 @@
   height: 24px;
 }
 
+/* Search: Mobile (767px 이하) */
+.searchMobile {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.searchbarMobile {
+  width: 100%;
+}
+
+.bottomRowMobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 40px;
+}
+
+.selectboxMobile {
+  width: 102px;
+}
+
+.writeButtonMobile {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 103px;
+}
+
+/* 767px 이하 브레이크포인트 */
+@media (max-width: 767px) {
+  .gap1 {
+    height: 24px;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .searchMobile {
+    display: flex;
+  }
+}
+
 /* Main: 1168 * 936 */
 .main {
   display: flex;
-  width: 1168px;
-  height: 936px;
+  width: 100%;
 }
 
 /* Card Grid */
@@ -124,6 +170,58 @@
   height: 88px;
 }
 
+/* 767px 이하 브레이크포인트 - Main 영역 */
+@media (max-width: 767px) {
+  .cardGrid {
+    column-gap: 16px;
+    row-gap: 24px;
+  }
+
+  .card {
+    width: 152px;
+    height: 192px;
+  }
+
+  .imageArea {
+    width: 152px;
+    height: 116px;
+  }
+
+  .closeButton {
+    width: 20px;
+    height: 20px;
+  }
+
+  .closeButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contentArea {
+    width: 152px;
+    height: 60px;
+    padding: 8px;
+  }
+
+  .emotionText {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.12px;
+  }
+
+  .dateText {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.12px;
+  }
+
+  .titleText {
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: -0.14px;
+  }
+}
+
 /* Info Row */
 .infoRow {
   display: flex;
@@ -169,14 +267,14 @@
 /* Gap2: 1168 * 42 */
 .gap2 {
   display: flex;
-  width: 1168px;
+  width: 100%;
   height: 42px;
 }
 
 /* Gap3: 1168 * 40 */
 .gap3 {
   display: flex;
-  width: 1168px;
+  width: 100%;
   height: 40px;
 }
 
@@ -185,13 +283,32 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 1168px;
+  width: 100%;
   height: 32px;
 }
 
 /* Gap4: 1168 * 30 */
 .gap4 {
   display: flex;
-  width: 1168px;
+  width: 100%;
   height: 30px;
+}
+
+/* 767px 이하 브레이크포인트 - Pagination 영역 */
+@media (max-width: 767px) {
+  .gap2 {
+    height: 24px;
+  }
+
+  .gap3 {
+    height: 24px;
+  }
+
+  .pagination {
+    height: 32px;
+  }
+
+  .gap4 {
+    height: 24px;
+  }
 }
