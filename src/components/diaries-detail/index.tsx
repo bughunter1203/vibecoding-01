@@ -9,12 +9,14 @@ import { useBinding } from "./hooks/index.binding.hook";
 import { useRetrospectForm } from "./hooks/index.retrospect.form.hook";
 import { useRetrospectBinding } from "./hooks/index.retrospect.binding.hook";
 import { useUpdate } from "./hooks/index.update.hook";
+import { useDelete } from "./hooks/index.delete.hook";
 
 export default function DiariesDetail() {
   const { diary, loading, notFound, formatDate } = useBinding();
   const { register: retrospectRegister, handleSubmit: retrospectHandleSubmit, isValid: retrospectIsValid } = useRetrospectForm();
   const { retrospects, formatDate: formatRetrospectDate } = useRetrospectBinding();
   const { isEditMode, register: updateRegister, handleSubmit: updateHandleSubmit, isValid: updateIsValid, startEdit, cancelEdit } = useUpdate(diary);
+  const { openDeleteModal, closeDeleteModal, handleDelete: deleteFromStorage } = useDelete();
 
   const handleCopy = () => {
     if (diary) {
@@ -27,7 +29,33 @@ export default function DiariesDetail() {
   };
 
   const handleDelete = () => {
-    console.log("삭제 버튼 클릭");
+    // 삭제 확인 모달 열기
+    openDeleteModal(
+      <div className={styles.deleteModal} data-testid="delete-modal">
+        <h2 className={styles.deleteModalTitle} data-testid="delete-modal-title">일기 삭제</h2>
+        <p className={styles.deleteModalDescription} data-testid="delete-modal-description">일기를 삭제 하시겠어요?</p>
+        <div className={styles.deleteModalButtons}>
+          <Button
+            variant="secondary"
+            size="medium"
+            theme="light"
+            onClick={closeDeleteModal}
+            data-testid="delete-modal-cancel"
+          >
+            취소
+          </Button>
+          <Button
+            variant="primary"
+            size="medium"
+            theme="light"
+            onClick={deleteFromStorage}
+            data-testid="delete-modal-confirm"
+          >
+            삭제
+          </Button>
+        </div>
+      </div>
+    );
   };
 
   // 로딩 중

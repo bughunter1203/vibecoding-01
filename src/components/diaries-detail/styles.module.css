@@ -442,3 +442,59 @@
   padding: 0;
   min-width: unset;
 }
+
+/* ===================================================================== */
+/* Delete Modal 영역 (노드 62:2635) */
+/* ===================================================================== */
+
+/* 삭제 모달 컨테이너 */
+.deleteModal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 480px;
+  height: 200px;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 24px;
+  gap: 24px;
+}
+
+/* 모달 제목 */
+.deleteModalTitle {
+  font-family: var(--typo-h03-b-font-family);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+  text-align: center;
+  margin: 0;
+}
+
+/* 모달 설명 */
+.deleteModalDescription {
+  font-family: var(--typo-body01-m-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #000000;
+  text-align: center;
+  margin: 0;
+}
+
+/* 모달 버튼 영역 */
+.deleteModalButtons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 모달 버튼 크기 조정 */
+.deleteModalButtons button {
+  width: 104px;
+  height: 48px;
+  padding: 0;
+  min-width: unset;
+}
